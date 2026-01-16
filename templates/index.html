@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Psychological Mechanism Detector</title>
+</head>
+<body>
+    <h2>Psychological Mechanism Detector</h2>
+
+    <form method="post" action="/analyze_form">
+        <textarea name="text" rows="6" cols="60" placeholder="Enter your thoughts here..."></textarea><br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+        <h3>Detected Mechanisms</h3>
+        <ul>
+        {% for k, v in result.mechanisms.items() %}
+            {% if v > 0.3 %}
+                <li>{{ k }} : {{ "%.2f"|format(v) }}</li>
+            {% endif %}
+        {% endfor %}
+        </ul>
+
+        <h3>Suggested Responses</h3>
+        <ul>
+        {% for r in result.responses %}
+            <li>{{ r }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
